@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Danh sách sách</title>
+
+</head>
+<body>
+<div class="shell">
+    <div class="card">
+        <div class="hero">
+            <div>
+                <h1>Quản lý danh sách sách</h1>
+                <p class="sub">Dữ liệu đang được lưu tạm trong bộ nhớ của ứng dụng.</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/books/new}">+ Thêm sách</a>
+        </div>
+
+        <div class="alert" th:if="${message}" th:text="${message}"></div>
+
+        <div th:if="${#lists.isEmpty(books)}" class="empty">
+            Hệ thống chưa có dữ liệu sách.
+        </div>
+
+        <table th:if="${!#lists.isEmpty(books)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ảnh bìa</th>
+                <th>Tiêu đề</th>
+                <th>Tác giả</th>
+                <th>Số lượng</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}">
+                <td data-label="ID" th:text="${book.id}"></td>
+                <td data-label="Ảnh bìa">
+                    <img th:if="${book.coverImage != null and !#strings.isEmpty(book.coverImage)}"
+                         th:src="@{${book.coverImage}}"
+                         alt="Cover"
+                         class="cover"/>
+                    <span th:unless="${book.coverImage != null and !#strings.isEmpty(book.coverImage)}"
+                          class="muted">Không có ảnh</span>
+                </td>
+                <td data-label="Tiêu đề" th:text="${book.title}"></td>
+                <td data-label="Tác giả" th:text="${book.author}"></td>
+                <td data-label="Số lượng" th:text="${book.quantity}"></td>
+                <td data-label="Thao tác">
+                    <div class="actions">
+                        <a class="btn btn-secondary" th:href="@{/books/{id}/edit(id=${book.id})}">Sửa</a>
+                        <form th:action="@{/books/{id}/delete(id=${book.id})}"
+                              method="post"
+                              onsubmit="return confirm('Bạn có chắc muốn xóa cuốn sách này không?');">
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

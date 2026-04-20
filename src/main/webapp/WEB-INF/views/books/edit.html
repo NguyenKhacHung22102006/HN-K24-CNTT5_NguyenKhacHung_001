@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Chỉnh sửa sách</title>
+</head>
+<body>
+<div class="shell">
+    <div class="card">
+        <div class="header">
+            <h1>Chỉnh sửa sách</h1>
+            <p class="sub">Cập nhật thông tin hiện tại rồi lưu lại vào bộ nhớ.</p>
+        </div>
+
+        <form th:action="@{/books/{id}(id=${book.id})}" th:object="${book}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+            <div class="grid">
+                <div class="field full">
+                    <label for="title">Title</label>
+                    <input id="title" type="text" th:field="*{title}" placeholder="Nhập tên sách"/>
+                    <div class="error" th:errors="*{title}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="author">Author</label>
+                    <input id="author" type="text" th:field="*{author}" placeholder="Nhập tên tác giả"/>
+                    <div class="error" th:errors="*{author}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="quantity">Quantity</label>
+                    <input id="quantity" type="number" min="1" th:field="*{quantity}" placeholder="1"/>
+                    <div class="error" th:errors="*{quantity}"></div>
+                </div>
+
+                <div class="field full">
+                    <label for="coverImage">Cover Image</label>
+                    <input id="coverImage" type="text" th:field="*{coverImage}" placeholder="/images/book.jpg hoặc tên file ảnh"/>
+                    <div class="error" th:errors="*{coverImage}"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                <a class="btn btn-secondary" th:href="@{/books}">Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
